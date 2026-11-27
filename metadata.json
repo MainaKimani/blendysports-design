@@ -1,0 +1,6 @@
+{
+  "name": "Blendy Sports",
+  "description": "Live football streaming across top leagues with touch-first mobile and 10-foot TV D-pad navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

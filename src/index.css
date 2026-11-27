@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #000000;
+  --color-surface: #0B0B10;
+  --color-surface-2: #15151D;
+  --color-line: #24242E;
+  --color-text: #F2F2F5;
+  --color-text-dim: #9A9AA8;
+  --color-neon-cyan: #2FB1BE;
+  --color-neon-cyan-glow: #3AE6F5;
+  --color-neon-magenta: #B82FAA;
+  --color-neon-magenta-glow: #FF3DF0;
+  --color-neon-red: #E0243A;
+  --color-neon-red-core: #BC1D2A;
+
+  --font-display: "Ubuntu", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #000000;
+    color: #F2F2F5;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Blendy Sports brand gradient (135deg cyan -> magenta -> red) */
+.brand-gradient {
+  background: linear-gradient(135deg, #2FB1BE 0%, #B82FAA 52%, #E0243A 100%);
+}
+
+/* Neon outer glows */
+.glow-cyan {
+  box-shadow: 0 0 12px rgba(58, 230, 245, 0.55);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 12px rgba(255, 61, 240, 0.45);
+}
+
+.glow-red {
+  box-shadow: 0 0 12px rgba(224, 36, 58, 0.6);
+}
+
+.glow-brand {
+  box-shadow: 0 0 14px rgba(184, 47, 170, 0.5), 0 0 6px rgba(58, 230, 245, 0.35);
+}
+
+/* Goal neon score flash animation */
+@keyframes neonScoreFlash {
+  0% {
+    color: #3AE6F5;
+    text-shadow: 0 0 18px rgba(58, 230, 245, 0.95), 0 0 32px rgba(255, 61, 240, 0.75);
+    transform: scale(1.22);
+  }
+  55% {
+    color: #FF3DF0;
+    text-shadow: 0 0 14px rgba(255, 61, 240, 0.85);
+    transform: scale(1.1);
+  }
+  100% {
+    color: #F2F2F5;
+    text-shadow: none;
+    transform: scale(1);
+  }
+}
+
+.animate-score-flash {
+  animation: neonScoreFlash 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+/* 10-foot TV / Desktop D-pad & keyboard focus ring: 3px accent ring + scale(1.04) */
+[data-nav-focusable="true"] {
+  outline: none;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-nav-focusable="true"]:focus-visible,
+[data-nav-focusable="true"][data-dpad-focused="true"] {
+  box-shadow: 0 0 0 3px #3AE6F5, 0 0 18px rgba(58, 230, 245, 0.65) !important;
+  transform: scale(1.04);
+  position: relative;
+  z-index: 15;
+}
+
+/* Player controls skip heavy scale so control bars stay aligned */
+[data-nav-focusable="true"][data-nav-no-scale="true"]:focus-visible,
+[data-nav-focusable="true"][data-nav-no-scale="true"][data-dpad-focused="true"] {
+  transform: scale(1.02);
+}
+
+/* Tabular numerals for scores, clocks, and kick-off times */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal touch/TV rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
